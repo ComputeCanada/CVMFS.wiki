@@ -39,10 +39,10 @@ The <code>cvmfs_talk</code> utility interacts with running CVMFS processes (i.e.
 * <code>cvmfs_talk proxy set "http://squid1.example.org:3128;http://squid2.example.org:3128"</code> # transiently set proxy list
 * <code>cvmfs_talk proxy group switch</code> # switch to the next proxy server in the list.
 * <code>cvmfs_talk host switch</code> # switch to using the next stratum server in the list.
-* <code>cvmfs_talk host probe <geo></code> manually order stratum 1 servers using RTT <or geo-api>
+* <code>cvmfs_talk host probe <geo></code> manually order stratum 1 servers using RTT (or geo-api)
 
 === Extended attributes ===
-Mounted repositories have extended attributes which can be queried to show some of the same information provided by the <tt>cvmfs_config</tt> and <tt>cvmfs_talk</tt> utilities, as well as other information such as the public key used for a repository, total size of the repository in several metrics, repository meta-information, etc.
+Mounted repositories have extended attributes which can be queried to show some of the same information provided by the <tt>cvmfs_config</tt> and <tt>cvmfs_talk</tt> utilities, as well as other information such as the public keys loaded, total size of the repository in several metrics, repository meta-information, etc.
 * <code>getfattr -d /cvmfs/soft.computecanada.ca/</code>
 * <code>getfattr -n user.pubkeys /cvmfs/soft.computecanada.ca/</code>  # get all public keys loaded by client (not repo-specific)
 * <code>getfattr -n user.revision /cvmfs/soft.computecanada.ca/</code>  # get current catalog revision number for repo
