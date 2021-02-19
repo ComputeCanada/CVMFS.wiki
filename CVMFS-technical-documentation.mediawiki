@@ -117,7 +117,7 @@ af7468491736a43246605c49c86fb6a5181e6cab-shake128|51|358326496|/new_repository|0
 Here is a useful script for remotely scanning stratum 1 servers and checking the size of the root catalog (but not any of the nested catalogs) on all hosted repositories: [https://gitlab.cern.ch/frontier/wlcgsquidmon/blob/master/scripts/cvmfs-rootcatalog-mon.sh cvmfs-rootcatalog-mon.sh].
 
 === Inspect catalog file ===
-To inspect a catalog file, first [[#Decompression|decompress it]], then you can open it with <tt>sqlite3</tt>. For example, to find where in the repository file tree a catalog lies:
+To inspect a catalog file, first decompress it, then you can open it with <tt>sqlite3</tt>. For example, to find where in the repository file tree a catalog lies:
 <pre>
 $ sqlite3 0178fef63c12d89bf856918f2748ac30ecb879C-extracted "select * from properties where key='root_prefix';"
 root_prefix|/nix/store/w5lq9as00v9nsmhqdir2p14l4m2s2g3x-sourcecodepro-2.6
