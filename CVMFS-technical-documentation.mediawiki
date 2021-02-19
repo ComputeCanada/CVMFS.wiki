@@ -1,5 +1,5 @@
 == Introduction ==
-This page describes commands and tasks for administration of [[CVMFS]].
+This page describes commands and tasks for administration of CVMFS.
 
 == CVMFS Client ==
 === Debugging ===
