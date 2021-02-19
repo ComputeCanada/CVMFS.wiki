@@ -144,8 +144,9 @@ The CVMFS server GeoAPI is based on the Maxmind GeoIP DB. To directly query the 
 
 == Decompression ==
 
-Files retrieved from a stratum server are compressed with the zlib algorithm, but do not have zlib headers. To decompress such files: <code>openssl zlib -d -in filename</code>
-Alternatively, on a CVMFS server pipe from stdin to <code>cvmfs_swissknife zpipe -d</code>
+Files retrieved from a stratum server are compressed with the zlib algorithm, but do not have zlib headers. To decompress such files: 
+* <code>openssl zlib -d -in filename</code>
+* Alternatively, on a CVMFS server pipe from stdin to <code>cvmfs_swissknife zpipe -d</code>
 
 == Secondary public key ==
 To retrieve the secondary pubkey, encoded as a X509 certificate: 
