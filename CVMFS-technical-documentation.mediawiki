@@ -46,6 +46,7 @@ Mounted repositories have extended attributes which can be queried to show some 
 * <code>getfattr -d /cvmfs/soft.computecanada.ca/</code> # show all extended attributes
 * <code>getfattr -n user.pubkeys /cvmfs/soft.computecanada.ca/</code>  # get all public keys loaded by client (not repo-specific)
 * <code>getfattr -n user.revision /cvmfs/soft.computecanada.ca/</code>  # get current catalog revision number for repo
+* <code>getfattr -n user.inode_max /cvmfs/soft.computecanada.ca</code> # show the number of inodes used by a repository
 
 === Using static mounts instead of autofs ===
 Instead of automounting repositories with autofs, it is possible to statically mount CVMFS repositories. However, this configuration is less frequently used and may not be as resilient when it comes to automatically recovering from issues. It is not possible to mount the same repository statically and with autofs at the same time.
@@ -140,3 +141,31 @@ The CVMFS server GeoAPI is based on the Maxmind GeoIP DB. To directly query the 
 
  sudo yum install libmaxminddb-devel # available from EPEL
  mmdblookup --file /var/lib/cvmfs-server/geo/GeoLite2-City.mmdb --ip 206.12.59.21  location
+
+== Miscellaneous ==
+
+* Files retrieved from a stratum server are compressed with the zlib algorithm, but do not have zlib headers. To decompress such files: <code>openssl zlib -d -in filename</code>
+** Alternatively, on a CVMFS server pipe from stdin to <code>cvmfs_swissknife zpipe -d</code>
+* To retrieve the secondary pubkey, encoded as a X509 certificate: 
+<pre>
+$ curl -s http://cvmfs-stratum-one.cern.ch:8000/cvmfs/cms.cern.ch/.cvmfspublished|cat -v|grep ^X
+X97ed1a293d396c7525193a9c303ca0d1d384d78a
+$ curl -s http://cvmfs-stratum-one.cern.ch:8000/cvmfs/cms.cern.ch/data/97/ed1a293d396c7525193a9c303ca0d1d384d78aX | cvmfs_swissknife zpipe -d | head -n 1
+-----BEGIN CERTIFICATE-----
+</pre>
+The secondary key is the <tt>.crt</tt> file on a stratum server, used to sign the repository manifest (the <tt>.cvmfspublished</tt> file). The fingerprint of the secondary pubkey is listed in the <tt>.cvmfswhitelist</tt> file, which is in turn signed by the repository master key.
+* To see the HTTP response headers from a stratum server: <code>curl -sD - -o /dev/null http://cvmfs-s1-arbutus.computecanada.ca:8000/cvmfs/soft.computecanada.ca/.cvmfspublished</code>
+<pre>
+HTTP/1.1 200 OK
+Date: Mon, 08 Jul 2019 20:51:19 GMT
+Server: Apache/2.2.15 (CentOS)
+Accept-Ranges: bytes
+Content-Length: 611
+Cache-Control: max-age=61
+Expires: Mon, 08 Jul 2019 20:52:20 GMT
+Content-Type: application/x-cvmfs
+</pre>
+This shows that the server uses the Cache-Control header to ensure that the manifest file is never cached for more than 61 seconds. If you check the same thing on any CVMFS data object, you will see the max age is much longer (because these are immutable content-addressed objects).
+* To query the gateway API:
+** <code>curl -s http://cvmfs-gateway:4929/api/v1/ | jq</code> # check which API resources can be queried (<tt>repos</tt>, <tt>leases</tt>, etc.)
+** <code>curl -s http://cvmfs-gateway:4929/api/v1/repos | jq</code> # check which repositories are available, and corresponding paths and key identifiers
