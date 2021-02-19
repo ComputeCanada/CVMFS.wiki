@@ -113,4 +113,3 @@ Find the cache database file, usually located at <code>/var/lib/cvmfs/shared/cac
 $ sqlite3 cachedb "select * from cache_catalog where sha1='af7468491736a43246605c49c86fb6a5181e6cab-shake128';"
 af7468491736a43246605c49c86fb6a5181e6cab-shake128|51|358326496|/new_repository|0|0
 </pre>
-
