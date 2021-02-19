@@ -104,3 +104,39 @@ Find the cache database file, usually located at <code>/var/lib/cvmfs/shared/cac
 $ sqlite3 cachedb "select * from cache_catalog where sha1='af7468491736a43246605c49c86fb6a5181e6cab-shake128';"
 af7468491736a43246605c49c86fb6a5181e6cab-shake128|51|358326496|/new_repository|0|0
 </pre>
+
+== Catalog management ==
+
+[https://cvmfs.readthedocs.io/en/stable/cpt-repo.html#managing-nested-catalogs This documentation] provides information on recommendations and management of nested catalogs. It is the responsibility of the repository publishers to manage the catalog placement according to their knowledge of the contents and expected usage of the repository. Whether the catalog placement is managed automatically or by hand, all catalogs should be structured so that each catalog file is a reasonable size. A rule of thumb is that each catalog should contain between 1,000 and 200,000 entries. In particular, catalogs that exceed this limit (corresponding to a catalog file size of approximately 40 MB) should be avoided as they make lookups in the associated directories sluggish, and can cause congestion and performance problems on stratum and proxy servers. This is particularly important for the root catalog, which should preferably be about 1 MB to 10 MB in size. On the other hand, catalogs which are significantly smaller than the minimum recommendation of 1,000 are also undesirable as they constitute unnecessary overhead.
+
+* On a stratum 0 or 1 server, use <code>cvmfs_server list-catalogs -s -h -e</code> to show the size, hash, and number of entries for all catalogs in a repository.
+** This is a useful filter to flatten the directory structure output by the above command, for further processing: <code>sed 's/^[├│].*─ //'</code>
+
+=== Check repository root catalog size ===
+Here is a useful script for remotely scanning stratum 1 servers and checking the size of the root catalog (but not any of the nested catalogs) on all hosted repositories: [https://gitlab.cern.ch/frontier/wlcgsquidmon/blob/master/scripts/cvmfs-rootcatalog-mon.sh cvmfs-rootcatalog-mon.sh].
+
+=== Inspect catalog file ===
+To inspect a catalog file, first [[CVMFS_Administration#Miscellaneous_tips_and_tricks|decompress it]], then you can open it with <tt>sqlite3</tt>. For example, to find where in the repository file tree a catalog lies:
+<pre>
+$ sqlite3 0178fef63c12d89bf856918f2748ac30ecb879C-extracted "select * from properties where key='root_prefix';"
+root_prefix|/nix/store/w5lq9as00v9nsmhqdir2p14l4m2s2g3x-sourcecodepro-2.6
+</pre>
+
+== Geolocation ==
+=== Stratum Server GeoAPI ===
+The CVMFS client queries the GeoAPI service on stratum servers to determine the location of each Stratum 1 and order them by proximity. To test this functionality:
+<pre>
+curl http://${stratumA}/cvmfs/${repositoryname}/api/v1.0/geo/proxy.example.org/${stratumA},${stratumB},${stratumC},${stratumD}
+2,3,1,4
+</pre>
+This sample output shows that the 2nd server in the list (B) is closest, followed by the 3rd (C), 1st (A), and finally 4th (D). The distance is measured from the client (nominally, through the proxy <tt>proxy.example.org</tt> if the <tt>http_proxy</tt> environment variable is set accordingly) to each of the servers A, B, C, D, and the measurement is made using the GeoIP database and functionality of the server being queried (stratum A in this example). The proxy can be any arbitrary string and is only used for the purpose of caching the GeoAPI result, so that all clients using the same proxy string share the same cached result. In practice, to ensure that the curl query actually uses the proxy one could do
+<pre>
+export http_proxy=http://proxy.example.org
+</pre>
+although actually using a proxy is not strictly necessary to test GeoAPI functionality.
+
+=== Maxmind DB lookup ===
+The CVMFS server GeoAPI is based on the Maxmind GeoIP DB. To directly query the Maxmind DB on a stratum server you can use the [https://maxmind.github.io/libmaxminddb/mmdblookup.html mmdblookup] tool:
+
+ sudo yum install libmaxminddb-devel # available from EPEL
+ mmdblookup --file /var/lib/cvmfs-server/geo/GeoLite2-City.mmdb --ip 206.12.59.21  location
