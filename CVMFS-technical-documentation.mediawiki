@@ -60,7 +60,7 @@ Instead of automounting repositories with autofs, it is possible to statically m
 ** <code>mount /cvmfs/cvmfs-config.computecanada.ca</code>
 * Repeat the above steps for each other repository.
 
-Note: the above method can be used to mount a repository in a non-standard location, for example to mount <tt>soft-dev.computecanada.ca</tt> as <tt>soft.computecanada.ca</tt> for RSNT testing purposes, but this can be problematic.
+Note: the above method can be used to mount a repository in a non-standard location, for example to mount <tt>soft-dev.computecanada.ca</tt> as <tt>soft.computecanada.ca</tt> for testing purposes, but this can be problematic.
 A cleaner alternative is to use <tt>proot</tt>:
  proot -b /cvmfs/soft-dev.computecanada.ca:/cvmfs/soft.computecanada.ca bash
 
