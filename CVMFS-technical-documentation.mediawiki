@@ -76,7 +76,7 @@ To check if a data chunk on a stratum server has been corrupted, you can compare
 $ openssl dgst -shake128 /srv/cvmfs/soft-dev.computecanada.ca/data/c2/0145206b838b4ee1db9d75124b8b26147686c7-shake128
 SHAKE128(/srv/cvmfs/soft-dev.computecanada.ca/data/c2/0145206b838b4ee1db9d75124b8b26147686c7-shake128)= c20145206b838b4ee1db9d75124b8b26
 </pre>
-Note that this requires a newer version of openssl than is likely to be available on a server. To see the list of available hash (digest) functions, do <code>openssl list --digest-commands</code>.
+Note that the SHAKE128 digest requires a recent version of openssl. To see the list of available digest (aka hash) functions, do <code>openssl list --digest-commands</code>.
 On even newer openssl versions, the <code>-xoflen</code> option can be used to specify the full 40-character length of the hash used by CVMFS. 
 
 == File-Object Mapping ==
