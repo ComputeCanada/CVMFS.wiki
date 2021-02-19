@@ -142,11 +142,13 @@ The CVMFS server GeoAPI is based on the Maxmind GeoIP DB. To directly query the 
  sudo yum install libmaxminddb-devel # available from EPEL
  mmdblookup --file /var/lib/cvmfs-server/geo/GeoLite2-City.mmdb --ip 206.12.59.21  location
 
-== Miscellaneous ==
+== Decompression ==
 
-* Files retrieved from a stratum server are compressed with the zlib algorithm, but do not have zlib headers. To decompress such files: <code>openssl zlib -d -in filename</code>
-** Alternatively, on a CVMFS server pipe from stdin to <code>cvmfs_swissknife zpipe -d</code>
-* To retrieve the secondary pubkey, encoded as a X509 certificate: 
+Files retrieved from a stratum server are compressed with the zlib algorithm, but do not have zlib headers. To decompress such files: <code>openssl zlib -d -in filename</code>
+Alternatively, on a CVMFS server pipe from stdin to <code>cvmfs_swissknife zpipe -d</code>
+
+== Secondary public key ==
+To retrieve the secondary pubkey, encoded as a X509 certificate: 
 <pre>
 $ curl -s http://cvmfs-stratum-one.cern.ch:8000/cvmfs/cms.cern.ch/.cvmfspublished|cat -v|grep ^X
 X97ed1a293d396c7525193a9c303ca0d1d384d78a
@@ -154,7 +156,9 @@ $ curl -s http://cvmfs-stratum-one.cern.ch:8000/cvmfs/cms.cern.ch/data/97/ed1a29
 -----BEGIN CERTIFICATE-----
 </pre>
 The secondary key is the <tt>.crt</tt> file on a stratum server, used to sign the repository manifest (the <tt>.cvmfspublished</tt> file). The fingerprint of the secondary pubkey is listed in the <tt>.cvmfswhitelist</tt> file, which is in turn signed by the repository master key.
-* To see the HTTP response headers from a stratum server: <code>curl -sD - -o /dev/null http://cvmfs-s1-arbutus.computecanada.ca:8000/cvmfs/soft.computecanada.ca/.cvmfspublished</code>
+
+== Stratum server HTTP headers ==
+To see the HTTP response headers from a stratum server: <code>curl -sD - -o /dev/null http://cvmfs-s1-arbutus.computecanada.ca:8000/cvmfs/soft.computecanada.ca/.cvmfspublished</code>
 <pre>
 HTTP/1.1 200 OK
 Date: Mon, 08 Jul 2019 20:51:19 GMT
@@ -166,6 +170,8 @@ Expires: Mon, 08 Jul 2019 20:52:20 GMT
 Content-Type: application/x-cvmfs
 </pre>
 This shows that the server uses the Cache-Control header to ensure that the manifest file is never cached for more than 61 seconds. If you check the same thing on any CVMFS data object, you will see the max age is much longer (because these are immutable content-addressed objects).
-* To query the gateway API:
-** <code>curl -s http://cvmfs-gateway:4929/api/v1/ | jq</code> # check which API resources can be queried (<tt>repos</tt>, <tt>leases</tt>, etc.)
-** <code>curl -s http://cvmfs-gateway:4929/api/v1/repos | jq</code> # check which repositories are available, and corresponding paths and key identifiers
+
+== Gateway API ==
+To query the gateway API:
+* <code>curl -s http://cvmfs-gateway:4929/api/v1/ | jq</code> # check which API resources can be queried (<tt>repos</tt>, <tt>leases</tt>, etc.)
+* <code>curl -s http://cvmfs-gateway:4929/api/v1/repos | jq</code> # check which repositories are available, and corresponding paths and key identifiers
