@@ -64,15 +64,6 @@ Note: the above method can be used to mount a repository in a non-standard locat
 A cleaner alternative is to use <tt>proot</tt>:
  proot -b /cvmfs/soft-dev.computecanada.ca:/cvmfs/soft.computecanada.ca bash
 
-=== Using the development configuration repository ===
-A client can be configured to use the <tt>cvmfs-config.dev.computecanada.ca</tt> configuration repository in order to test configuration changes before they are pushed to the production configuration repository. To do so:
-* Follow all steps of the standard [[CVMFS client setup]], but install <tt>cvmfs-config-computecanada-test</tt> instead of <tt>cvmfs-config-computecanada</tt> .
-* If <tt>cvmfs-config-computecanada</tt> was previously installed, you will first need to remove it, and then also:
-** <code>cvmfs_config wipecache</code> (avoid caching to ensure the testing process is valid)
-** <code>cvmfs_config reload</code>
-* If you have <tt>CVMFS_STRICT_MOUNT</tt> enabled, make sure to add <tt>cvmfs-config.dev.computecanada.ca</tt> to <tt>CVMFS_REPOSITORIES</tt>
-* To confirm which configuration repository is being used you can do: <code>cvmfs_config showconfig | grep CVMFS_CONFIG_REPOSITORY</code>
-
 == CVMFS Server ==
 * <code>cvmfs_server</code> # see usage options
 * To see debug information you can invoke commands with the environment variable <code>CVMFS_SERVER_DEBUG=3</code> set
