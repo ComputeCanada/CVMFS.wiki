@@ -55,11 +55,7 @@ Instead of automounting repositories with autofs, it is possible to statically m
 * Remove the CVMFS configuration from <tt>/etc/auto.master</tt> .
 * Stop and disable autofs.
 * Ensure that all CVMFS repositories are unmounted (<code>cvmfs_config umount</code>)
-* '''Note:''' the cvmfs-config.computecanada.ca repository is required to use any other computecanada.ca repository and must be mounted first.
-** <code>mkdir /cvmfs/cvmfs-config.computecanada.ca</code>
-** Add a line to <tt>/etc/fstab</tt>: <code>cvmfs-config.computecanada.ca	/cvmfs/cvmfs-config.computecanada.ca		cvmfs	defaults	0	0</code>
-** <code>mount /cvmfs/cvmfs-config.computecanada.ca</code>
-* Repeat the above steps for each other repository.
+* See [https://cvmfs.readthedocs.io/en/stable/cpt-configure.html#mounting] for examples to configure <tt>/etc/fstab</tt> and how to ensure a config repo is mounted first.
 
 Note: the above method can be used to mount a repository in a non-standard location, for example to mount <tt>soft-dev.computecanada.ca</tt> as <tt>soft.computecanada.ca</tt> for testing purposes, but this can be problematic.
 A cleaner alternative is to use <tt>proot</tt>:
