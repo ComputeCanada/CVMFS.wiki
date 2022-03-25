@@ -78,7 +78,7 @@ On even newer openssl versions, the <code>-xoflen</code> option can be used to s
 
 == File-Object Mapping ==
 === File to Object ===
-==== For small files ====
+
 For files in the repository which are small enough to be encoded by a single cache chunk, you can simply use <code>getfattr</code> on a client to find the hash of that chunk:
 <pre>
 $ getfattr -n user.hash /cvmfs/soft.computecanada.ca/new_repository
