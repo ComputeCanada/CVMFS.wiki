@@ -79,7 +79,7 @@ On even newer openssl versions, the <code>-xoflen</code> option can be used to s
 == File-Object Mapping ==
 === File to Object ===
 ==== For small files ====
-For files in the repository which are small enough to be encoded by a single cache object, you can simply use <code>getfattr</code> on a client to find the hash of that object:
+For files in the repository which are small enough to be encoded by a single cache chunk, you can simply use <code>getfattr</code> on a client to find the hash of that chunk:
 <pre>
 $ getfattr -n user.hash /cvmfs/soft.computecanada.ca/new_repository
 getfattr: Removing leading '/' from absolute path names
@@ -87,10 +87,18 @@ getfattr: Removing leading '/' from absolute path names
 user.hash="af7468491736a43246605c49c86fb6a5181e6cab-shake128"
 </pre>
 
-Having the hash, you can look for the corresponding object in the cache. Note that the first two characters of the hash represent a subdirectory.
+Having the hash, you can look for the corresponding chunk in the cache. Note that the first two characters of the hash represent a subdirectory.
 <pre>
 $ sudo cat /var/lib/cvmfs/shared/af/7468491736a43246605c49c86fb6a5181e6cab-shake128
 New CernVM-FS repository for soft.computecanada.ca
+</pre>
+
+For larger files that are chunked, you can find the list of chunks:
+<pre>
+$ getfattr -n user.chunk_list /cvmfs/soft.computecanada.ca/gentoo/2020/stage3.log
+getfattr: Removing leading '/' from absolute path names
+# file: cvmfs/soft.computecanada.ca/gentoo/2020/stage3.log
+user.chunk_list="hash,offset,size\012b6f8cf70ee5c1bf7432e94f6b651ade06ae0933a-shake128,0,16777216\0125aa3648656fbf7429d82469a5d437e576289c1e3-shake128,16777216,4573513\0126946387eb8a24d33f98dc7c76fd32eb377c6b440-shake128,21350729,4884937\012b5304bbb4f5016a04335c20ca86c18c19c3fee32-shake128,26235666,4618696\012c08a7bfd0b68706c3766dba5cefa942fe04faa67-shake128,30854362,4727054\012c49e27c8cebbd791687cc2076849ddb9802bf73b-shake128,35581416,4392511\0124b5edba9940b381e540610bea234b126a36f5da4-shake128,39973927,4199210\012cf8f16d10e4c25669438b6ebde2108fdd4ce3168-shake128,44173137,5143967\0128caf9b31d56a8f8a735ce3ba5b45bc4952abfcf5-shake128,49317104,7461382\012be6e096e146909837995c01023d268eb65324517-shake128,56778486,2927198\012"
 </pre>
 
 === Object to File ===
