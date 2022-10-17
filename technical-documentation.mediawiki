@@ -43,12 +43,13 @@ The <code>cvmfs_talk</code> utility interacts with running CVMFS processes (i.e.
 
 === Extended attributes ===
 Mounted repositories have extended attributes which can be queried to show some of the same information provided by the <tt>cvmfs_config</tt> and <tt>cvmfs_talk</tt> utilities, as well as other information such as the public keys loaded, total size of the repository in several metrics, repository meta-information, etc.
-* <code>getfattr -d /cvmfs/soft.computecanada.ca/</code> # show all extended attributes. Requires CVMFS_MAGIC_XATTRS_VISIBILITY="always"
+* <code>getfattr -d /cvmfs/soft.computecanada.ca/</code> # show all extended attributes
+** This requires setting <code>CVMFS_MAGIC_XATTRS_VISIBILITY="always"</code>
 * <code>getfattr -n user.pubkeys /cvmfs/soft.computecanada.ca/</code>  # get all public keys loaded by client (not repo-specific)
 * <code>getfattr -n user.revision /cvmfs/soft.computecanada.ca/</code>  # get current catalog revision number for repo
 * <code>getfattr -n user.inode_max /cvmfs/soft.computecanada.ca</code> # show the number of inodes used by a repository
 * <code>getfattr -n user.catalog_counters /cvmfs/soft.computecanada.ca/new_repository</code> # show various details
-** `catalog_hash` provides the hash of the catalog that this file belongs to
+** catalog_hash provides the hash of the catalog that this file belongs to
 
 === Using static mounts instead of autofs ===
 Instead of automounting repositories with autofs, it is possible to statically mount CVMFS repositories. However, this configuration is less frequently used and may not be as resilient when it comes to automatically recovering from issues. It is not possible to mount the same repository statically and with autofs at the same time.
