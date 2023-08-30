@@ -64,6 +64,10 @@ Note: the above method can be used to mount a repository in a non-standard locat
 A cleaner alternative is to use <tt>proot</tt>:
  proot -b /cvmfs/soft-dev.computecanada.ca:/cvmfs/soft.computecanada.ca bash
 
+== CVMFS Stratum 0 client ==
+A stratum 0 server has a specially configured CVMFS client. You can perform operations on it via the <code>/var/spool/cvmfs/<repo_name>/cvmfs_io</code> socket, for example:
+  cvmfs_talk -p /var/spool/cvmfs/<repo_name>/cvmfs_io cleanup 0 # clean up cache
+
 == CVMFS Server ==
 * <code>cvmfs_server</code> # see usage options
 * To see debug information you can invoke commands with the environment variable <code>CVMFS_SERVER_DEBUG=3</code> set
