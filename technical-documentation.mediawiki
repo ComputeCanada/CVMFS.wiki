@@ -18,6 +18,7 @@ Some of these commands are informational and can be run without root privilege.
 * <code>cvmfs_config chksetup</code> # validate the configuration. Checks for syntax errors, tests network connections for all proxy/server permutations, etc.
 * <code>cvmfs_config probe</code> # check and ensure that repos are mounted. Basically like doing <tt>ls</tt> in each repo
 * <code>cvmfs_config status</code> # show mounted repos and pids
+* <code>cvmfs_config status soft.computecanada.ca</code> # show status of a repo with extended information
 * <code>cvmfs_config stat -v</code> # show usage information (error counters, etc.) 
 * <code>cvmfs_config wipecache</code> # clear the CVMFS cache. Useful for testing to ensure that new content is being retrieved from the server instead of from cache.
 * <code>cvmfs_config umount</code> # try to unmount repositories (if there are open file descriptors it will fail and show them)
