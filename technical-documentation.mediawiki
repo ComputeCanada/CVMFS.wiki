@@ -185,5 +185,6 @@ This shows that the server uses the Cache-Control header to ensure that the mani
 
 == Gateway API ==
 To query the gateway API:
-* <code>curl -s http://cvmfs-gateway:4929/api/v1/ | jq</code> # check which API resources can be queried (<tt>repos</tt>, <tt>leases</tt>, etc.)
-* <code>curl -s http://cvmfs-gateway:4929/api/v1/repos | jq</code> # check which repositories are available, and corresponding paths and key identifiers
+* <code>curl -s http://localhost:4929/api/v1 | jq</code> # check which API resources can be queried (<tt>repos</tt>, <tt>leases</tt>, etc.)
+* <code>curl -s http://localhost:4929/api/v1/repos | jq</code> # check which repositories are available, and corresponding paths and key identifiers
+* <code>curl -s http://localhost:4929/api/v1/leases | jq</code> # check current leases
