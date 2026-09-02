@@ -3,6 +3,7 @@ This page describes useful commands and technical information about CVMFS.
 
 == CVMFS Client ==
 === Debugging ===
+* Look at system logs, e.g. `sudo journalctl | grep cvmfs2`
 * See the [https://cvmfs.readthedocs.io/en/stable/cpt-quickstart/#troubleshooting debugging guide].
 * To see debug information you can set <code>CVMFS_DEBUGLOG=/tmp/cvmfs.log</code> for a short time (it produces large log volumes).
 ** You will need to do a reload to enable or disable this configuration setting. 
